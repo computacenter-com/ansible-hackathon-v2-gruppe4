@@ -19,4 +19,10 @@
         run_job_template:
           name: "hackathon_test"
           organization: "Default"
+    - name: API Endpoint not available
+      condition: event.title is match ("Response time degradation")
+      action:
+        run_job_template:
+          name: "hackathon_test"
+          organization: "Default"
     
