@@ -11,5 +11,5 @@
       condition: event.payload.eventData["event.name"] is match ("Monitoring not available")
       action:
         run_job_template:
-          name: "Trigger test playbook"
+          name: "hackathon_test"
           organization: "Default"
