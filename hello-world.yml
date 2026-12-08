@@ -1,11 +1,13 @@
 ---
 - name: Login to a form based webpage, then use the returned cookie to access the app in later tasks
+  hosts: localhost
+  connection: local
   tasks:
   
-  - name: 
+  - name:
     ansible.builtin.uri:
       url: https://easytrade.e709fcfc-072b-44a3-8d43-480843c4baa9.dynatrace.training/feature-flag-service/v1/flags/credit_card_memory_leak
-        method: POST
+      method: POST
       body_format: json
       body:
         enabled: false
