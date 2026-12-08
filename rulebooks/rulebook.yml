@@ -3,7 +3,7 @@
   hosts: all
   sources:
     - dynatrace.event_driven_ansible.dt_webhook: # use dt_webhook as source for tests with local ansible-rulebook
-        host: kmd04707.apps.dynatrace.com
+        host: https://kmd04707.live.dynatrace.com
         token: '{{ var_eda_token }}'
 
   rules:
