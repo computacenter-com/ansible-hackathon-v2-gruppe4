@@ -7,28 +7,28 @@
         token: '{{ var_eda_token }}'
 
   rules:
-    - name: API Endpoint not available
+    - name: Out-of-memory kills
       condition: event.title is match ("Out-of-memory kills")
       action:
         run_job_template:
           name: "hackathon_test"
           organization: "Default"
-    - name: API Endpoint not available 2
+    - name: Failure rate increased
       condition: event.title is match ("Failure rate increased")
       action:
         run_job_template:
           name: "hackathon_test"
           organization: "Default"
-    - name: API Endpoint not available 3
+    - name: Response time degradation
       condition: event.title is match ("Response time degradation")
       action:
         run_job_template:
           name: "hackathon_test"
           organization: "Default"
-    - name: API Endpoint not available 4
-          condition: event.title is match ("Multiple service problems")
-          action:
-            run_job_template:
-              name: "hackathon_test"
-              organization: "Default"
+    - name: Multiple service problems
+      condition: event.title is match ("Multiple service problems")
+      action:
+        run_job_template:
+          name: "hackathon_test"
+          organization: "Default"
     
