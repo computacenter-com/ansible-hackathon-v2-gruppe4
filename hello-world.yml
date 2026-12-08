@@ -6,7 +6,7 @@
   
   - name:
     ansible.builtin.uri:
-      url: https://easytrade.e709fcfc-072b-44a3-8d43-480843c4baa9.dynatrace.training/feature-flag-service/v1/flags/credit_card_memory_leak
+      url: https://easytrade.e709fcfc-072b-44a3-8d43-480843c4baa9.dynatrace.training/feature-flag-service/v1/flags/high_cpu_usage
       method: PUT
       body_format: json
       body:
