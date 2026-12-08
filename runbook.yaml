@@ -4,7 +4,6 @@
   sources:
     - dynatrace.event_driven_ansible.dt_webhook: # use dt_webhook as source for tests with local ansible-rulebook
         host: kmd04707.apps.dynatrace.com
-        port: 443
         token: '{{ var_eda_token }}'
 
   rules:
