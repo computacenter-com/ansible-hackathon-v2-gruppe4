@@ -14,7 +14,7 @@
           name: "hackathon_test"
           organization: "Default"
     - name: Failure rate increased
-      condition: event.title is match ("Failure rate increased")
+      condition: event.title is match ("Failure rate increase")
       action:
         run_job_template:
           name: "hackathon_test"
