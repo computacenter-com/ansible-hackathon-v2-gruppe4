@@ -13,3 +13,10 @@
         run_job_template:
           name: "hackathon_test"
           organization: "Default"
+    - name: API Endpoint not available
+      condition: event.title is match ("Failure rate increased")
+      action:
+        run_job_template:
+          name: "hackathon_test"
+          organization: "Default"
+    
