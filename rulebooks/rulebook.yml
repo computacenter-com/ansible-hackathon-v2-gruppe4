@@ -2,9 +2,9 @@
 - name: Listen for events on dt_webhook
   hosts: all
   sources:
-    - dynatrace.event_driven_ansible.dt_webhook: # use dt_webhook as source for tests with local ansible-rulebook
-        host: https://kmd04707.live.dynatrace.com
-        token: '{{ var_eda_token }}'
+    - dynatrace.event_driven_ansible.dt_esa_api: # use dt_webhook as source for tests with local ansible-rulebook
+        dt_api_host: https://kmd04707.live.dynatrace.com
+        dt_api_token: '{{ var_eda_token }}'
 
   rules:
     - name: Out-of-memory kills
