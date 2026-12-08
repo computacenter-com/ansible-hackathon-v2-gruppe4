@@ -31,4 +31,10 @@
         run_job_template:
           name: "hackathon_test"
           organization: "Default"
+    - name: User action duration degradation
+          condition: event.title is match ("User action duration degradation")
+          action:
+            run_job_template:
+              name: "hackathon_test"
+              organization: "Default"
     
