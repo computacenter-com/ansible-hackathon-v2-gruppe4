@@ -1,8 +1,8 @@
 ---
-- name: Listen for events on dt_webhook
+- name: Listen for events on dt_esa_api
   hosts: all
   sources:
-    - dynatrace.event_driven_ansible.dt_esa_api: # use dt_webhook as source for tests with local ansible-rulebook
+    - dynatrace.event_driven_ansible.dt_esa_api: # use dt_esa_api as source for tests with local ansible-rulebook
         dt_api_host: https://kmd04707.live.dynatrace.com
         dt_api_token: '{{ var_eda_token }}'
 

@@ -18,37 +18,7 @@
           61366332653265633337306530393831333331356232353433343535386439643863
         delay: 60
   rules:
-    - name: Problem - OOM kills
-      condition: event.title is match("Out-of-memory kills")
-      throttle:
-        once_within: 60 seconds
-        group_by_attributes:
-          - event.title
-      action:
-        run_job_template:
-          name: "hackathon_test"
-          organization: "Default"
-    - name: Problem - No pod ready
-      condition: event.title is match("No pod ready")
-      throttle:
-        once_within: 60 seconds
-        group_by_attributes:
-          - event.title
-      action:
-        run_job_template:
-          name: "hackathon_test"
-          organization: "Default"
-    - name: Problem - Backoff events
-      condition: event.title is match("Backoff event")
-      throttle:
-        once_within: 60 seconds
-        group_by_attributes:
-          - event.title
-      action:
-        run_job_template:
-          name: "hackathon_test"
-          organization: "Default"
-    - name: Problem - Response time degradation
+    - name: Problem - CPU usage is high
       condition: event.title is match("Response time degradation")
       throttle:
         once_within: 60 seconds
