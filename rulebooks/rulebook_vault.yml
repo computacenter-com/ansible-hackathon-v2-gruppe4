@@ -1,0 +1,60 @@
+---
+- name: Listen for events on a webhook
+  hosts: all
+  sources:
+    - name: Dynatrace xbr60421
+      dynatrace.event_driven_ansible.dt_esa_api:
+        dt_api_host: "https://xbr60421.live.dynatrace.com"
+        dt_api_token: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          33333562373638303337323834633232373436656637616530333837613964633736366434326563
+          6465666631613234346162323162333531343961666337620a343439353063613263373065336630
+          37393738303861396635363365623933373639643931633936666165663662653639643761376631
+          6335383464353435350a343738333262336139323761313236383362376261666665326462353832
+          35353263623333633437306138343639613863353334626132633438333731383964376166393864
+          61353761336464313762363239623138613133366537343766346139656333646237616232383264
+          32306364396330323165666636346363376538363063633762626331336536623536303433323763
+          66316161613066386438663132396633396637373039323065346434386365383237396463366530
+          61663937343638653332616162393538336434636136356333626664633139323163
+        delay: 60
+  rules:
+    - name: Problem - OOM kills
+      condition: event.title is match("Out-of-memory kills")
+      throttle:
+        once_within: 60 seconds
+        group_by_attributes:
+          - event.title
+      action:
+        run_job_template:
+          name: "Dynatrace Debug"
+          organization: "Default"
+    - name: Problem - No pod ready
+      condition: event.title is match("No pod ready")
+      throttle:
+        once_within: 60 seconds
+        group_by_attributes:
+          - event.title
+      action:
+        run_job_template:
+          name: "Dynatrace Debug"
+          organization: "Default"
+    - name: Problem - Backoff events
+      condition: event.title is match("Backoff event")
+      throttle:
+        once_within: 60 seconds
+        group_by_attributes:
+          - event.title
+      action:
+        run_job_template:
+          name: "Dynatrace Debug"
+          organization: "Default"
+    - name: Problem - Response time degradation
+      condition: event.title is match("Response time degradation")
+      throttle:
+        once_within: 60 seconds
+        group_by_attributes:
+          - event.title
+      action:
+        run_job_template:
+          name: "Dynatrace Debug"
+          organization: "Default"
