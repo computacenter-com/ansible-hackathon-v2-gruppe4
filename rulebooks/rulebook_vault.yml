@@ -4,7 +4,7 @@
   sources:
     - name: Dynatrace xbr60421
       dynatrace.event_driven_ansible.dt_esa_api:
-        dt_api_host: "https://xbr60421.live.dynatrace.com"
+        dt_api_host: "https://kmd04707.live.dynatrace.com"
         dt_api_token: !vault |
           $ANSIBLE_VAULT;1.1;AES256
           33333562373638303337323834633232373436656637616530333837613964633736366434326563
